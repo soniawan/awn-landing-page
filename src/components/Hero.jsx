@@ -21,7 +21,7 @@ export default function Hero() {
   const currentFloatingCards = floatingCards[activeTab];
 
   return (
-    <section className="relative min-h-screen h-auto flex items-center justify-center pt-16 sm:pt-32 px-4 sm:px-16 lg:px-8 pb-16 overflow-hidden">
+    <section className="relative min-h-screen h-auto flex items-center justify-center pt-16 sm:pt-32 px-4 sm:px-16 lg:px-8 overflow-hidden">
       <div
         className="absolute inset-0 opacity-30"
         style={{
@@ -79,7 +79,7 @@ export default function Hero() {
 
           {/* Hero Code */}
           <div className="relative order-2 w-full">
-            <div className="relative bg-white/5 backdrop-blur-xl rounded-xl sm:rounded-2xl p-3 sm:p4 shadow-2xl border border-white/10">
+            <div className="relative bg-white/5 backdrop-blur-xl rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-2xl border border-white/10">
               <div className="bg-gradient-to-br from-gray-900/20 to-gray-800/20 backdrop-blur-sm rounded-lg overflow-hidden h-[300px] sm:h-[400px] lg:h-[450px] border border-white/5">
                 {/* Ide Header */}
                 <div
