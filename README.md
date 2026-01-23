@@ -20,6 +20,10 @@ A sleek, futuristic landing page project built to practice modern web developmen
 ## 📦 Getting Started
 
 1. **Clone the repository:**
+
    ```bash
-   git clone [https://github.com/soniawan/awn-landing-page.git](https://github.com/soniawan/awn-landing-page.git)
+   git clone https://github.com/soniawan/awn-landing-page.git
    ```
+
+2. **Demo**
+   [Live Demo](https://awn-ai.netlify.app/)
