@@ -5,34 +5,62 @@ const features = [
   {
     title: "AI Code Completion",
     description:
-      "Intelligent code suggestions powered by advanced AI that learns from you.",
-    codeSnippet: `function handleSubmit() {
-  // AI suggest next line
-  const data = await fetch("/api/submit")
-  // Auto-completed by AI
-}`,
+      "Elevate your coding speed with context-aware logic synthesis. Awn AI analyzes your project's architecture to provide multi-line completions that perfectly align with your existing code patterns.",
+    codeSnippet: `
+  async function handleSubmission(payload) {
+    // Awn AI predicted: Robust async orchestration
+    try {
+      const response = await fetch("/api/v1/dispatch", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+
+      // Auto-completed: Intelligent response validation
+      return await response.json();
+    } catch (err) {
+      console.error("Awn AI Optimized Error:", err);
+    }
+  }
+    `,
     imagePosition: "left",
   },
   {
     title: "Automated Testing",
     description:
-      "Generate comprehensive test suites automatically. Our AI analyzes your code.",
-    codeSnippet: `function handleSubmit() {
-  // AI suggest next line
-  const data = await fetch("/api/submit")
-  // Auto-completed by AI
-}`,
+      "Instantly orchestrate end-to-end test suites. Awn AI deep-scans your logic patterns to eliminate edge-case vulnerabilities before they reach production.",
+    codeSnippet: `
+  // Awn AI generated: Unit test for Auth Logic
+  describe("Authentication Pipeline", () => {
+    test("should validate secure handshake", async () => {
+      const session = await AwnTester.mock(UserSchema);
+
+      // AI predicted assertion
+      expect(session.isValid).toBe(true);
+      expect(session.token).toMatch(/^[a-zA-Z0-9._-]+$/);
+    });
+  });
+    `,
     imagePosition: "right",
   },
   {
     title: "Smart Debugging",
     description:
-      "Identify and fix bugs before they reach production. AI-powered error detections.",
-    codeSnippet: `function handleSubmit() {
-  // AI suggest next line
-  const data = await fetch("/api/submit")
-  // Auto-completed by AI
-}`,
+      "Eradicate runtime anomalies with neural debugging. Awn AI identifies memory leaks and race conditions in real-time, providing instant hotfix suggestions before they impact your users.",
+    codeSnippet: `
+  // Awn AI detected: Potential Memory Leak
+  // Analyzing stack trace...
+  const monitor = (event) => {
+    const stream = event.data;
+
+    // AI Fix Suggested: Automated cleanup assigned
+    return () => {
+      stream.unsubscribe();
+      console.log("Awn Debugger: Resource deallocated.");
+    };
+  };
+
+  // Hotfix status: Applied [Ready for Deploy]
+`,
     imagePosition: "left",
   },
 ];

@@ -1,65 +1,70 @@
 export const codeExamples = {
   "App.jsx": `
-        import { useEffect, useState } from "react";
+    import { AwnAI, NeuralProvider } from "@awn-ai/sdk";
+    import { Layout } from "./components/Layout";
 
-        function App() {
-        const [count, setCount] = useState(0);
-
-        useEffect(() => {
-            console.log("Component mounted");
-        }, []);
+    export default function App() {
+        const engine = AwnAI.initialize({
+            mode: "high-performance",
+            autoDebug: true,
+        });
 
         return (
-            <div style={{ padding: "2rem" }}>
-            <h1>React Starter</h1>
-            <p>Count: {count}</p>
-            <button onClick={() => setCount(count + 1)}>
-                Increment
-            </button>
-            </div>
+            <NeuralProvider engine={engine}>
+                <Layout>
+                    <HeroSection />
+                    <Metrics monitor={engine.stats} />
+                </Layout>
+            </NeuralProvider>
         );
-        }
-
-        export default App;
-    `,
+    }
+  `,
   "Hero.jsx": `
-        function App() {
-        const [count, setCount] = useState(0);
+    import { Motion, GradientText } from "awn-ui-lib";
 
-        useEffect(() => {
-            console.log("Component mounted");
-        }, []);
-
+    export const Hero = () => {
         return (
-            <div style={{ padding: "2rem" }}>
-            <h1>React Starter</h1>
-            <p>Count: {count}</p>
-            <button onClick={() => setCount(count + 1)}>
-                Increment
-            </button>
-            </div>
-        );
-        }
+            <section className="container-grid">
+                <Motion.Div initial={{ opacity: 0, y: 20 }}>
+                    <GradientText from="blue" to="purple">
+                        Future of Coding
+                    </GradientText>
+                    <p>Awn AI automates your logic patterns.</p>
 
-        export default App;
+                    <div className="flex gap-4 mt-6">
+                        <ActionButton type="primary">Generate App</ActionButton>
+                        <ActionButton type="outline">Live Preview</ActionButton>
+                    </div>
+                </Motion.Div>
+            </section>
+        );
+    };
     `,
   "Navbar.jsx": `
-        useEffect(() => {
-            console.log("Component mounted");
-        }, []);
+    import React, { useState } from "react";
+    import { Logo, UserMenu } from "./shared";
+
+    const Navbar = () => {
+        const [scrolled, setScrolled] = useState(false);
+
+        window.onscroll = () => setScrolled(window.scrollY > 50);
 
         return (
-            <div style={{ padding: "2rem" }}>
-            <h1>React Starter</h1>
-            <p>Count: {count}</p>
-            <button onClick={() => setCount(count + 1)}>
-                Increment
-            </button>
-            </div>
+            <nav>
+                <Logo brand="Awn" color="dynamic" />
+                <div className="nav-links">
+                    {["Features", "Pricing", "Docs"].map((item) => (
+                    <a key={item} href="#"}>
+                        {item}
+                    </a>
+                    ))}
+                </div>
+                <UserMenu status="authorized" />
+            </nav>
         );
-        }
+    };
 
-        export default App;
+    export default Navbar;
     `,
 };
 
@@ -69,9 +74,10 @@ export const floatingCards = {
     iconColor: "text-blue-400",
     textColor: "text-blue-200",
     contentColor: "text-blue-300",
-    icon: "AI",
+    icon: "SC",
     title: "Smart Completion",
-    content: "AI-Powered code sugestions in real-time",
+    content:
+      "Automatically transform your code snippets into fluid, professional typing animations.",
   },
   "Hero.jsx": {
     bgColor: "bg-purple-500/20",
@@ -80,7 +86,8 @@ export const floatingCards = {
     contentColor: "text-purple-300",
     icon: "AA",
     title: "Auto Animation",
-    content: "Dynamic typing effects generated automatically.",
+    content:
+      "Transform static code into fluid, high-impact typing sequences for professional demonstrations.Dynamic typing effects generated automatically.",
   },
   "Navbar.jsx": {
     bgColor: "bg-emerald-500/20",
@@ -89,6 +96,7 @@ export const floatingCards = {
     contentColor: "text-emerald-300",
     icon: "SS",
     title: "Smart Search",
-    content: "Intelligent code search across your project",
+    content:
+      "Navigate massive codebases with ease using intent-based discovery that understands what you're looking for.",
   },
 };
